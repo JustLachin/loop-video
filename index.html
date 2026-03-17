@@ -2,40 +2,18 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <title>Transitional Hooks - Video Loop</title>
+  <title>Hook Playlist</title>
   <style>
-    body { 
-      margin: 0; 
-      background: black; 
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      font-family: Arial, sans-serif;
-    }
-    video { 
-      width: 100vw; 
-      height: 100vh; 
-      object-fit: contain; 
-    }
-    #info {
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      color: white;
-      background: rgba(0,0,0,0.7);
-      padding: 10px 20px;
-      border-radius: 5px;
-      font-size: 14px;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+    video { width: 100%; height: 100%; object-fit: contain; display: block; }
   </style>
 </head>
 <body>
-  <video id="player" autoplay muted playsinline></video>
-  <div id="info">Yükleniyor...</div>
-
+  <video id="v" muted playsinline autoplay></video>
   <script>
     const videos = [
+      "https://transitionalhooks.com/wp-content/uploads/2026/02/Ankle-Break-Hook.mp4",
       "https://transitionalhooks.com/wp-content/uploads/2025/12/No-Crunch.mp4",
       "https://transitionalhooks.com/wp-content/uploads/2025/12/Sandal-Throw.mp4",
       "https://transitionalhooks.com/wp-content/uploads/2025/12/Hi-Front-Seat.mp4",
@@ -47,39 +25,70 @@
       "https://transitionalhooks.com/wp-content/uploads/2025/12/Cart-Crash.mp4",
       "https://transitionalhooks.com/wp-content/uploads/2025/12/WTF-Sando.mp4",
       "https://transitionalhooks.com/wp-content/uploads/2025/12/Slap-Flower.mp4",
-      "https://transitionalhooks.com/wp-content/uploads/2025/12/Snake-Bite.mp4",
-      "https://transitionalhooks.com/wp-content/uploads/2025/12/Spongebob.mp4",
-      "https://transitionalhooks.com/wp-content/uploads/2025/12/Low-Battery.mp4",
-      "https://transitionalhooks.com/wp-content/uploads/2025/12/Sign-Slam.mp4",
-      "https://transitionalhooks.com/wp-content/uploads/2025/12/Rip-Open.mp4",
-      "https://transitionalhooks.com/wp-content/uploads/2025/12/Easy-Applause.mp4",
-      "https://transitionalhooks.com/wp-content/uploads/2025/12/Car-Flip.mp4",
-      "https://transitionalhooks.com/wp-content/uploads/2025/12/Stone-Tumble.mp4",
-      "https://transitionalhooks.com/wp-content/uploads/2025/12/Truck-Height.mp4"
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Snake-Bite-Hook.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Spongebob.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Low-Battery.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Sign-Slam.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Rip-Open.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Easy-Applause.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Car-Flip.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Stone-Tumble.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Truck-Height.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Greasy-Pole.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/One-Thing.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Ocean-Drop.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Grape-Flip.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Plate-Head.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Kid-Blast-Hook.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/09/Sky-Boarder-Hook.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Water-Ride-Splash.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Girl-Punching.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Heights-Jump.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Construction-Blast.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Board-Break.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Pogo-Stick-Fail.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Wedding-Cry.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Jump-in-Pool.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Front-Flip-Sand.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Opposite-Cookie.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Snowball-Splash.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Tree-Surprise.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/UFC-Knockout.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Water-on-Phone.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Unicycle-Smash.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Dog-Kick-to-Face.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Pancake-Flip.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Bottle-Open.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Matthew-in-Love.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Football-Tackle.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Surfering-Fail.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Coconut-Tree.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/BMX-Budget.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Sun-Launch.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/10/Back-Flop.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Stay-Dog.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/River-Jump.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Skateboard-Flop.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/TP-Toss.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/09/Pull-Up-Fail.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/10/Night-Soccer.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2024/10/Launch-Tackle.mp4",
     ];
 
-    let currentIndex = 0;
-    const player = document.getElementById('player');
-    const info = document.getElementById('info');
+    let i = 0;
+    const v = document.getElementById('v');
 
-    function playVideo(index) {
-      const videoUrl = videos[index];
-      const videoName = videoUrl.split('/').pop().replace('.mp4', '').replace(/-/g, ' ');
-      
-      player.src = videoUrl;
-      info.textContent = `${index + 1}/${videos.length}: ${videoName}`;
-      
-      player.load();
-      player.play().catch(e => console.log("Otomatik oynatma engellendi:", e));
+    function play(idx) {
+      v.src = videos[idx];
+      v.play().catch(() => {});
     }
 
-    player.addEventListener('ended', () => {
-      currentIndex = (currentIndex + 1) % videos.length;
-      playVideo(currentIndex);
+    v.addEventListener('ended', () => {
+      i = (i + 1) % videos.length;
+      play(i);
     });
 
-    // İlk videoyu başlat
-    playVideo(currentIndex);
+    play(0);
   </script>
 </body>
 </html>
