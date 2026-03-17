@@ -2,15 +2,84 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <title>Rice Bear Loop</title>
+  <title>Transitional Hooks - Video Loop</title>
   <style>
-    body { margin:0; background:black; }
-    video { width:100vw; height:100vh; object-fit: contain; }
+    body { 
+      margin: 0; 
+      background: black; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+    video { 
+      width: 100vw; 
+      height: 100vh; 
+      object-fit: contain; 
+    }
+    #info {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+      background: rgba(0,0,0,0.7);
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
-  <video autoplay loop muted playsinline>
-    <source src="https://transitionalhooks.com/wp-content/uploads/2025/12/Rice-Bear.mp4" type="video/mp4">
-  </video>
+  <video id="player" autoplay muted playsinline></video>
+  <div id="info">Yükleniyor...</div>
+
+  <script>
+    const videos = [
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/No-Crunch.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Sandal-Throw.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Hi-Front-Seat.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Wrap-It-LOL.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/DashCammer.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Rice-Bear.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Roof-Roller.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Car-Bump.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Cart-Crash.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/WTF-Sando.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Slap-Flower.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Snake-Bite.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Spongebob.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Low-Battery.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Sign-Slam.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Rip-Open.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Easy-Applause.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Car-Flip.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Stone-Tumble.mp4",
+      "https://transitionalhooks.com/wp-content/uploads/2025/12/Truck-Height.mp4"
+    ];
+
+    let currentIndex = 0;
+    const player = document.getElementById('player');
+    const info = document.getElementById('info');
+
+    function playVideo(index) {
+      const videoUrl = videos[index];
+      const videoName = videoUrl.split('/').pop().replace('.mp4', '').replace(/-/g, ' ');
+      
+      player.src = videoUrl;
+      info.textContent = `${index + 1}/${videos.length}: ${videoName}`;
+      
+      player.load();
+      player.play().catch(e => console.log("Otomatik oynatma engellendi:", e));
+    }
+
+    player.addEventListener('ended', () => {
+      currentIndex = (currentIndex + 1) % videos.length;
+      playVideo(currentIndex);
+    });
+
+    // İlk videoyu başlat
+    playVideo(currentIndex);
+  </script>
 </body>
 </html>
